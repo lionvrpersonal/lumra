@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.js; style-src 'unsafe-inline'; img-src 'self' file: data: blob: https:; media-src data: blob: https:; connect-src https: wss: blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D18">
+<meta name="referrer" content="no-referrer">
+<title>Lumra</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #raiz { height: 100%; margin: 0; }
+body { background: #0D0D18; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+body, input, textarea, button { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#raiz { display: flex; flex-direction: column; height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+div, span, input, textarea, img, button, video { border: 0 solid; }
+button { background: none; }
+[role=button] { user-select: none; }
+[role=button]:focus-visible, input:focus-visible, textarea:focus-visible, [role=switch]:focus-visible { outline: 2px solid #7C5CFF; outline-offset: 2px; }
+input::placeholder, textarea::placeholder { color: var(--dica, #8a8aa0); }
+.sembarra { scrollbar-width: none; }
+.sembarra::-webkit-scrollbar { display: none; }
+.girando { display: block; border-width: 3px; border-radius: 50%; border-right-color: transparent !important; animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.aviso { margin: auto; max-width: 440px; padding: 28px; color: #fff; text-align: center; line-height: 1.5; }
+.aviso .depois { opacity: 0; animation: aparecer .3s 4s forwards; }
+.aviso.falhou .depois { animation-delay: 0s; }
+@keyframes aparecer { to { opacity: 1; } }
+.aviso a { display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 14px; background: #7C5CFF; color: #fff; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<div id="raiz"><div class="aviso" id="carregando">
+<h1>Lumra ⚡</h1>
+<p>Abrindo o app…</p>
+<div class="depois">
+<p><b>Se esta mensagem não sumir, o app não conseguiu abrir.</b></p>
+<p>1. Extraia o ZIP (não abra o arquivo de dentro dele).<br>2. Abra no Google Chrome, Edge ou Safari atualizado. O visualizador de arquivos do celular não funciona.<br>3. No celular, o mais fácil é publicar o site (veja COMECE-AQUI.html).</p>
+<p><small id="detalhe"></small></p>
+</div>
+</div></div>
+<noscript><style>.aviso .depois { opacity: 1; animation: none }</style></noscript>
+<script src="erro.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1/dist/umd/supabase.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
